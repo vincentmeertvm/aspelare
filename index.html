@@ -84,19 +84,19 @@
       position: relative;
     }
     .upper-grid::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3.5px; border-bottom: 0.8px solid var(--rule); }
-    .lead-column { padding-right: 10px; border-right: 0.9px solid var(--rule); }
+    .lead-column { padding-right: 10px; border-right: 0.9px solid var(--rule); display: flex; flex-direction: column; justify-content: space-between; }
     .lead-headline {
       font-family: var(--font-display);
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 700;
       line-height: 0.97;
       letter-spacing: -0.012em;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .lead-subheadline {
       font-family: var(--font-baskerville);
-      font-size: 12.6px;
+      font-size: 12px;
       font-style: italic;
       font-weight: 700;
       line-height: 1.24;
@@ -104,7 +104,7 @@
     }
     .lead-deck {
       font-family: var(--font-serif);
-      font-size: 9.2px;
+      font-size: 9.1px;
       font-style: italic;
       font-weight: 600;
       color: var(--ink-soft);
@@ -112,20 +112,60 @@
       padding-bottom: 3.5px;
       border-bottom: 0.6px solid rgba(35,33,29,0.35);
     }
-    .lead-body-grid { display: grid; grid-template-columns: 31% 1fr; gap: 10px; align-items: start; }
-    .article-text {
+    .lead-columns-text {
+      column-count: 3;
+      column-gap: 11px;
       font-family: var(--font-serif);
       font-size: 8.85px;
-      line-height: 1.24;
+      line-height: 1.23;
       text-align: justify;
       hyphens: auto;
       -webkit-hyphens: auto;
     }
-    .article-text p + p { margin-top: 5px; text-indent: 9px; }
+    .lead-columns-text p + p { margin-top: 5px; text-indent: 9px; }
+
+    /* Secundair artikel (Natuurpunt) onder het hoofdartikel */
+    .sub-lead {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1.2px solid var(--rule);
+    }
+    .sub-lead-headline {
+      font-family: var(--font-display);
+      font-size: 20.5px;
+      font-weight: 700;
+      line-height: 1.03;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .sub-lead-subhead {
+      font-family: var(--font-baskerville);
+      font-size: 9.8px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .sub-lead-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .article-text {
+      font-family: var(--font-serif);
+      font-size: 8.65px;
+      line-height: 1.22;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+    .article-text p + p { margin-top: 4.5px; text-indent: 8px; }
     .dropcap::first-letter {
       float: left;
       font-family: var(--font-baskerville);
-      font-size: 32px;
+      font-size: 31px;
       line-height: 0.8;
       font-weight: 700;
       padding-right: 4px;
@@ -136,15 +176,16 @@
     .church-img { width: 100%; aspect-ratio: 773 / 590; object-fit: cover; display: block; mix-blend-mode: multiply; }
     .figure-caption {
       font-family: var(--font-serif);
-      font-size: 8.55px;
+      font-size: 8.3px;
       font-style: italic;
       font-weight: 600;
-      line-height: 1.22;
+      line-height: 1.2;
       color: var(--ink-soft);
       text-align: center;
-      margin-top: 4px;
-      padding: 0 3px;
+      margin-top: 3.5px;
+      padding: 0 2px;
     }
+
     .sidebar { display: flex; flex-direction: column; }
     .sidebar-title {
       font-family: var(--font-display);
@@ -161,6 +202,25 @@
     .brief-item h3 { font-family: var(--font-baskerville); font-size: 8.9px; font-weight: 700; line-height: 1.18; margin-bottom: 2.5px; }
     .brief-star { display: flex; justify-content: center; margin: 7px 0 6px; }
     .brief-star img { width: 11px; height: auto; display: block; mix-blend-mode: multiply; }
+
+    /* Nieuwsband: Chinese spion & Ronde van Vlaanderen */
+    .extra-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 11px 0 10px;
+      border-bottom: 2px solid var(--rule);
+      position: relative;
+      align-items: stretch;
+    }
+    .extra-grid::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3.5px; border-bottom: 0.8px solid var(--rule); }
+    .extra-col-left { padding-right: 12px; border-right: 0.9px solid var(--rule); display: flex; flex-direction: column; }
+    .extra-col-right { display: flex; flex-direction: column; }
+    .feature-headline { font-family: var(--font-display); font-size: 19.5px; font-weight: 700; line-height: 1.03; text-transform: uppercase; margin-bottom: 3px; }
+    .feature-subhead { font-family: var(--font-baskerville); font-size: 9.8px; font-style: italic; font-weight: 700; margin-bottom: 6px; color: var(--ink-soft); }
+    .feature-text { column-count: 2; column-gap: 11px; font-family: var(--font-serif); font-size: 8.8px; line-height: 1.23; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+    .feature-text p + p { margin-top: 5px; text-indent: 8px; }
+
     .middle-grid {
       display: grid;
       grid-template-columns: 49.5% 1fr;
@@ -271,10 +331,10 @@
     @media screen and (max-width: 820px) {
       body { padding: 10px 6px 24px; }
       .newspaper-page { width: 100%; min-height: auto; padding: 14px 12px; }
-      .upper-grid, .lead-body-grid, .middle-grid, .bottom-grid { grid-template-columns: 1fr; }
-      .lead-column, .sports-col, .classifieds-col { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
-      .lead-headline { font-size: clamp(28px, 7.2vw, 38px); }
-      .sports-text { column-count: 1; }
+      .upper-grid, .sub-lead-grid, .extra-grid, .middle-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .lead-column, .extra-col-left, .sports-col, .classifieds-col { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+      .lead-headline { font-size: clamp(26px, 6.8vw, 36px); }
+      .lead-columns-text, .feature-text, .sports-text { column-count: 1; }
       .classifieds-grid { grid-template-columns: 1fr 1fr; }
       .slogan-banner { height: auto; padding: 6px; justify-content: center; }
       .slogan-banner::before, .slogan-banner::after, .banner-ornament { display: none; }
@@ -282,8 +342,8 @@
     }
     @page { size: A4 portrait; margin: 0; }
     @media print {
-      html, body { background: var(--paper-margin) !important; padding: 0 !important; margin: 0 !important; width: 210mm; height: 297mm; display: flex; align-items: center; justify-content: center; }
-      .newspaper-page { width: 210mm; height: 280mm; box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { background: var(--paper-margin) !important; padding: 0 !important; margin: 0 !important; width: 210mm; }
+      .newspaper-page { width: 210mm; min-height: auto; box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -310,22 +370,33 @@
     </header>
 
     <section class="upper-grid">
-      <article class="lead-column">
-        <h2 class="lead-headline">Natuurpunt koopt<br />kernwapens voor Aspelare</h2>
-        <p class="lead-subheadline">Ter bescherming van het uitzonderlijke natuurschoon (‘Outstanding Natural Beauty’) van de deelgemeente</p>
-        <p class="lead-deck">Strategisch afschrikkingsarsenaal achter pastorietuin opgesteld &bull; ‘Enkel voor defensief gebruik in de vallei’ &bull; Buurt reageert nuchter</p>
-        <div class="lead-body-grid">
-          <div class="article-text">
-            <p class="dropcap"><span class="dateline">Aspelare</span> — In een ongeziene escalatie van het lokale natuurbehoud heeft Natuurpunt gisteren bevestigd dat het een bescheiden nucleair afschrikkingsarsenaal heeft aangeschaft voor de deelgemeente Aspelare. De aankoop, gefinancierd via subsidies voor biodiversiteit en een succesvolle pannenkoekenbak, is bedoeld ter bescherming van het ‘uitzonderlijke natuurschoon’ (‘Outstanding Natural Beauty’) van de beekvallei en de omliggende kouters.</p>
-            <p>“De situatie vroeg om daadkracht”, aldus een woordvoerder ter hoogte van de pastorietuin. “De wildgroei aan beton, sluikstortingen en de aankomende dreiging van een nieuwe verkaveling lieten ons geen keuze. Onze vrijwilligers kunnen niet blijven patrouilleren met alleen een verrekijker en een fluovestje. Dit is puur defensief: wie een houten tuinhuis illegaal uitbreidt, weet nu wat de gevolgen kunnen zijn.”</p>
-            <p>De silo’s zouden discreet zijn ingegraven achter de begraafplaats, gecamoufleerd als composthopen. Defensie en de burgemeester beraadslagen nog over de vergunning, maar Natuurpunt benadrukt dat lancering uitsluitend bij uitzonderlijk broedseizoen zal worden overwogen.</p>
+      <div class="lead-column">
+        <article>
+          <h2 class="lead-headline">Aspelare bereidt zich voor<br />op spannende verkiezingen</h2>
+          <p class="lead-subheadline">Peiling van Reuters wijst op diep verdeeld electoraat en toenemend extremisme langs de weidekanten</p>
+          <p class="lead-deck">Twintig koeien stemmen resoluut socialistisch &bull; Enkel het pluimvee blijft koppig Vlaams-nationalistisch &bull; Geiten dreigen met eigen protestlijst</p>
+          <div class="lead-columns-text">
+            <p class="dropcap"><span class="dateline">Aspelare</span> — Met de verkiezingen in aantocht loopt de politieke temperatuur in de deelgemeente merkbaar op. Uit een opvallende peiling van het internationale persbureau Reuters blijkt dat het lokale electoraat diep verdeeld is en dat de komende stembusgang gepaard dreigt te gaan met toenemend extremisme van aan de steenweg tot achterin de stallen.</p>
+            <p>Vooral de ruk naar links binnen de agrarische achterban baart internationale waarnemers zorgen: maar liefst twintig koeien gaven tijdens de bevraging aan voluit socialistisch te stemmen, uit onvrede over de vroege werkuren in de melkstal en de ongelijke herverdeling van het kuilvoer. “We staan hier al jaren voor dag en dauw en de meerwaarde vloeit rechtstreeks naar de melkerij”, klonk het strijdvaardig aan de drinkbak.</p>
+            <p>Enkel het pluimvee houdt koppig stand en blijft volgens de peilers van Reuters massaal Vlaams-nationalistisch. In diverse kippenhokken werd gisteren al luidkeels gekakeld voor strengere grenscontroles tegen vossen uit buurgemeenten. De geiten weigerden officieel commentaar, maar zouden achter de schermen werken aan een eigen protestlijst.</p>
           </div>
-          <figure class="lead-figure">
-            <img src="assets/kerk-aspelare.jpg" alt="De Sint-Amanduskerk te Aspelare in zwart-wit archiefstijl" class="church-img" width="773" height="590" />
-            <figcaption class="figure-caption">De Sint-Amanduskerk te Aspelare, middelpunt van de deelgemeente waarachter de defensieve stellingen discreet werden opgesteld.</figcaption>
-          </figure>
-        </div>
-      </article>
+        </article>
+
+        <article class="sub-lead">
+          <h3 class="sub-lead-headline">Expansionistisch Natuurpunt plaatste kernwapen op kerkdak</h3>
+          <p class="sub-lead-subhead">Na grondopkoop en opmars van het geboortebos in de Kabbeekvallei reageert Nederhasselt verontrust</p>
+          <div class="sub-lead-grid">
+            <div class="article-text">
+              <p><span class="dateline">Aspelare</span> — Onder een steeds expansionistischer Natuurpunt consolideert de vereniging haar greep op de Kabbeekvallei nu ook militair. Nadat landbouwgronden werden opgekocht om te bebossen en het geboortebos aan de Cyriel Prieëlsstraat vorige maand opnieuw werd uitgebreid, werd gisteren een tactische kernraket op de nok van de Sint-Amanduskerk gehesen.</p>
+              <p>“Met enkel een pannenkoekenbak en een fluovestje verdedig je geen strategisch speelbos”, klinkt het. In buurdorp Nederhasselt wordt verontrust gereageerd: “Eerst één geboortebos, nu een raket gericht op onze kouters. We vragen dringend een demarcatielijn voor de volgende boomplantactie.”</p>
+            </div>
+            <figure class="lead-figure">
+              <img src="assets/kerk-aspelare.jpg" alt="De Sint-Amanduskerk te Aspelare met een nucleaire installatie op het dak" class="church-img" width="773" height="590" />
+              <figcaption class="figure-caption">De Sint-Amanduskerk te Aspelare, sinds gisteren het bolwerk van Natuurpunt boven de Kabbeekvallei.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
 
       <aside class="sidebar">
         <h2 class="sidebar-title">Kort uit de<br />deelgemeente</h2>
@@ -349,6 +420,26 @@
           <p>Bij het opzetten rond de kerk bleek een van de vaste figuren spoorloos. Een oude gipsen tuindwerg neemt tijdelijk zijn plaats in.</p>
         </div>
       </aside>
+    </section>
+
+    <section class="extra-grid">
+      <article class="extra-col-left">
+        <h2 class="feature-headline">Chinese spion ontmaskerd aan het dorpsplein</h2>
+        <p class="feature-subhead">Verdachte bracht urenlang put aan oprit en busuren van De Lijn in kaart</p>
+        <div class="feature-text">
+          <p><span class="dateline">Aspelare</span> — Alerte buurtbewoners hebben gisteren een vermeende Chinese spion ontmaskerd nabij het dorpsplein. De man, gehuld in een lange regenjas en gewapend met een forse telelens, fotografeerde urenlang de strategische infrastructuur van 9404 — waaronder de beroemde put aan de oprit en de onvoorspelbare doortocht van de ochtendbus.</p>
+          <p>Toen hij later probeerde te infiltreren in de parochiezaal om het geheime koffiekoekenprotocol te onderscheppen, viel hij meteen door de mand door een rozijnenkoek zonder verpinken een “zoet broodje” te noemen. Staatsveiligheid werd verwittigd, maar de verdachte blies halsoverkop de aftocht richting Ninove nadat een dorpsgenoot hem veertien lege confituurpotten probeerde aan te smeren.</p>
+        </div>
+      </article>
+
+      <article class="extra-col-right">
+        <h2 class="feature-headline">Boer op elektrische fiets wint Ronde van Vlaanderen</h2>
+        <p class="feature-subhead">Uitzonderlijke solorit van dorpsgenoot op zware stadsfiets met fietstassen</p>
+        <div class="feature-text">
+          <p><span class="dateline">Oudenaarde / Aspelare</span> — Een plaatselijke landbouwer heeft gisteren voor een daverende verrassing gezorgd door de Ronde van Vlaanderen op zijn naam te schrijven. Gekleed in een geruit hemd en gewapend met een stevige elektrische fiets op turbostand reed de dorpsgenoot op de Oude Kwaremont zonder verpinken weg van het verbouwereerde profpeloton.</p>
+          <p>De wedstrijdjury beraadt zich nog over het reglement, maar aan de finish toonde de kersverse winnaar zich onverstoorbaar terwijl hij zijn batterij aan de lader hing: “Lance Armstrong doopte doorheel zijn carrière, dus dan mag ik zeker een elektrische fiets gebruiken.” In Aspelare wordt alvast een huldiging met frietkraam voorbereid.</p>
+        </div>
+      </article>
     </section>
 
     <section class="middle-grid">
