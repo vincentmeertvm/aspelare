@@ -13,262 +13,627 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <!-- Alleen zichtbaar op scherm -->
-  <div class="screen-toolbar">
-    <button class="toolbar-btn" type="button" onclick="window.print()">
-      Afdrukken / Opslaan als PDF
-    </button>
-  </div>
+  <style>
+    :root {
+      --paper: #f6efdc;
+      --paper-margin: #f8f1df;
+      --ink: #171512;
+      --ink-soft: #2e2b26;
+      --rule: #23211d;
+      --muted: #5a554c;
+      --desk: #2a2723;
+      --font-display: "Oswald", "Impact", "Arial Narrow", sans-serif;
+      --font-serif: "EB Garamond", "Libre Baskerville", Georgia, serif;
+      --font-baskerville: "Libre Baskerville", Georgia, serif;
+    }
 
-  <main class="newspaper-page">
-    <!-- ==================== KOP / MASTHEAD ==================== -->
-    <header class="masthead">
-      <h1 class="sr-only">De Gazet Aspelare</h1>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-      <!-- Pixel-exacte kop (standaard) -->
-      <div class="masthead-full">
-        <img
-          src="assets/masthead.png"
-          alt="De Gazet Aspelare met heraldisch wapenschild"
-          class="masthead-img"
-          width="1573"
-          height="286"
-        />
-      </div>
+    html {
+      font-size: 16px;
+      background: var(--desk);
+      -webkit-font-smoothing: antialiased;
+    }
 
-      <!--
-        Alternatief (losse bestanden, handig als je het schild apart wilt schalen op mobiel):
-        Verberg .masthead-full en haal onderstaand blok uit commentaar:
-      <div class="masthead-split">
-        <img src="assets/de-gazet.png" alt="De Gazet" class="wordmark-img" />
-        <img src="assets/wapenschild.png" alt="Wapenschild Aspelare" class="crest-img" />
-        <img src="assets/aspelare.png" alt="Aspelare" class="wordmark-img" />
-      </div>
-      -->
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 12px 44px;
+      background: radial-gradient(circle at top center, #3b3731 0%, #23201d 100%);
+      color: var(--ink);
+      font-family: var(--font-serif);
+    }
 
-      <p class="masthead-subtitle">
-        Onafhankelijk dorpsblad voor 9404 Aspelare en omstreken
-      </p>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
 
-      <div class="meta-bar">
-        <div class="meta-line-1">
-          <span><strong>42ste Jaargang</strong> &bull; Nr. 51</span>
-          <span class="meta-sep">|</span>
-          <span>Zondag 20 December 2026</span>
-          <span class="meta-sep">|</span>
-          <span>Losse verkoop: € 1,50 &bull; Abonnement: € 45 per jaar</span>
-          <span class="meta-sep">|</span>
-          <span>Redactie &amp; Beheer: Dorpsplein 1, Aspelare</span>
-        </div>
-        <div class="meta-line-2">
-          Prijs: een pint na de match of een goeiedag langs de haag.
-        </div>
-      </div>
-    </header>
+    /* Schermknop (verdwijnt bij printen) */
+    .screen-toolbar {
+      width: 210mm;
+      max-width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
 
-    <!-- ==================== HOOFDARTIKEL + ZIJBALK ==================== -->
-    <section class="upper-grid">
-      <article class="lead-column">
-        <h2 class="lead-headline">
-          Natuurpunt koopt<br />kernwapens voor Aspelare
-        </h2>
-        <p class="lead-subheadline">
-          Ter bescherming van het uitzonderlijke natuurschoon (‘Outstanding Natural Beauty’) van de deelgemeente
-        </p>
-        <p class="lead-deck">
-          Strategisch afschrikkingsarsenaal achter pastorietuin opgesteld &bull; ‘Enkel voor defensief gebruik in de vallei’ &bull; Buurt reageert nuchter
-        </p>
+    .toolbar-btn {
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border: 1px solid #d5ccba;
+      background: #1f1d1a;
+      color: var(--paper-margin);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
 
-        <div class="lead-body-grid">
-          <div class="article-text">
-            <p class="dropcap">
-              <span class="dateline">Aspelare</span> — In een ongeziene escalatie van het lokale natuurbehoud heeft Natuurpunt gisteren bevestigd dat het een bescheiden nucleair afschrikkingsarsenaal heeft aangeschaft voor de deelgemeente Aspelare. De aankoop, gefinancierd via subsidies voor biodiversiteit en een succesvolle pannenkoekenbak, is bedoeld ter bescherming van het ‘uitzonderlijke natuurschoon’ (‘Outstanding Natural Beauty’) van de beekvallei en de omliggende kouters.
-            </p>
-            <p>
-              “De situatie vroeg om daadkracht”, aldus een woordvoerder ter hoogte van de pastorietuin. “De wildgroei aan beton, sluikstortingen en de aankomende dreiging van een nieuwe verkaveling lieten ons geen keuze. Onze vrijwilligers kunnen niet blijven patrouilleren met alleen een verrekijker en een fluovestje. Dit is puur defensief: wie een houten tuinhuis illegaal uitbreidt, weet nu wat de gevolgen kunnen zijn.”
-            </p>
-            <p>
-              De silo’s zouden discreet zijn ingegraven achter de begraafplaats, gecamoufleerd als composthopen. Defensie en de burgemeester beraadslagen nog over de vergunning, maar Natuurpunt benadrukt dat lancering uitsluitend bij uitzonderlijk broedseizoen zal worden overwogen.
-            </p>
-          </div>
+    .toolbar-btn:hover {
+      background: var(--paper-margin);
+      color: #1f1d1a;
+    }
 
-          <figure class="lead-figure">
-            <img
-              src="assets/kerk-aspelare.jpg"
-              alt="De Sint-Amanduskerk te Aspelare in zwart-wit archiefstijl"
-              class="church-img"
-              width="773"
-              height="590"
-            />
-            <figcaption class="figure-caption">
-              De Sint-Amanduskerk te Aspelare, middelpunt van de deelgemeente waarachter de defensieve stellingen discreet werden opgesteld.
-            </figcaption>
-          </figure>
-        </div>
-      </article>
+    /* Krantenpagina in exacte 3:4-verhouding van het origineel (1728x2304 -> 210x280mm) */
+    .newspaper-page {
+      position: relative;
+      width: 210mm;
+      min-height: 280mm;
+      background-color: var(--paper-margin);
+      background-image: url("assets/papier-textuur.jpg");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+      padding: 8.5mm 9.2mm 7mm;
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.55),
+        inset 0 0 60px rgba(120, 102, 72, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
 
-      <!-- Rechterkolom -->
-      <aside class="sidebar">
-        <h2 class="sidebar-title">Kort uit de<br />deelgemeente</h2>
+    /* =========================
+       HEADER / MASTHEAD
+    ========================= */
+    .masthead {
+      text-align: center;
+      margin-bottom: 7px;
+    }
 
-        <div class="brief-item">
-          <h3>Overleg over sluipverkeer duurt een uur, waarvan 48 minuten over koffiekoeken.</h3>
-          <p>
-            Afgelopen woensdag schoven de bezorgde buurtbewoners in de parochiezaal de stoelen aan om het eeuwige verkeer richting Ninove aan te pakken. Over de kwestie zelf was men het op twaalf minuten eens (“het gaat te rap en er zijn te veel camions”). De overige drie kwartier werd fel gediscussieerd over of een rozijnenkoek een koffiekoek is dan wel een dessert.
-          </p>
-        </div>
+    .masthead-full {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
 
-        <div class="brief-star">
-          <img src="assets/ster.png" alt="" aria-hidden="true" width="12" height="13" />
-        </div>
+    .masthead-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
 
-        <div class="brief-item">
-          <h3>De put aan de oprit viert zijn vierde verjaardag-in-maanden.</h3>
-          <p>
-            De bekende asfaltbeschadiging kreeg begin september een eenzame oranje-witte kegel toegewezen. Sindsdien is er niets meer gebeurd.
-          </p>
-        </div>
+    /* Optionele split-header */
+    .masthead-split {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
 
-        <div class="brief-star">
-          <img src="assets/ster.png" alt="" aria-hidden="true" width="12" height="13" />
-        </div>
+    .masthead-split .wordmark-img {
+      width: 38.5%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
 
-        <div class="brief-item">
-          <h3>De Lijn en de tijdgeest.</h3>
-          <p>
-            De bus van 07u42 reed dinsdag uitzonderlijk vroeg voorbij, om daarna op donderdag en vrijdag het evenwicht te herstellen met ruime vertraging.
-          </p>
-        </div>
+    .masthead-split .crest-img {
+      width: 21%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
 
-        <div class="brief-star">
-          <img src="assets/ster.png" alt="" aria-hidden="true" width="12" height="13" />
-        </div>
+    .masthead-subtitle {
+      font-family: var(--font-baskerville);
+      font-size: 11.4px;
+      font-weight: 400;
+      letter-spacing: 0.145em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin: 2px 0 8px;
+    }
 
-        <div class="brief-item">
-          <h3>Kerststal compleet, op één os na.</h3>
-          <p>
-            Bij het opzetten rond de kerk bleek een van de vaste figuren spoorloos. Een oude gipsen tuindwerg neemt tijdelijk zijn plaats in.
-          </p>
-        </div>
-      </aside>
-    </section>
+    .meta-bar {
+      border-top: 2px solid var(--rule);
+      border-bottom: 2px solid var(--rule);
+      position: relative;
+    }
 
-    <!-- ==================== MIDDENBAND: VOETBAL & INGEZONDEN BRIEF ==================== -->
-    <section class="middle-grid">
-      <article class="sports-col">
-        <h2 class="sports-headline">Zondagsvoetbal: 2–2 in de modder</h2>
-        <p class="sports-subhead">Kantine kroont zich tot winnaar na derby op eigen veld</p>
-        <div class="sports-text">
-          <p>
-            De laatste speeldag voor de winterstop leverde gisteren een klassieke derby op: veel inzet, vier doelpunten, zeven schuivers zonder duidelijke aanleiding en een scheidsrechter die zijn fluit vanaf de 60ste minuut vooral gebruikte om warm te blijven.
-          </p>
-          <p>
-            Beide ploegen schreeuwden om een strafschop in de blessuretijd, maar kozen uiteindelijk verstandig voor de derde helft. Tegen 19u00 was de analyse unaniem: ‘Op een droog veld had het 5–0 geweest, en die grensrechter had zijn lens thuis gelaten.’ De trainingen hervatten half januari.
-          </p>
-        </div>
-      </article>
+    .meta-line-1 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      font-family: var(--font-serif);
+      font-size: 9.2px;
+      padding: 3.5px 4px 3px;
+      border-bottom: 0.9px solid var(--rule);
+    }
 
-      <aside class="letter-col">
-        <div class="ornate-box">
-          <div class="ornate-heading-wrap">
-            <h2 class="ornate-heading">Gezegd &amp; Gezwegen — <em>Ingezonden brief</em></h2>
-          </div>
+    .meta-sep {
+      color: var(--muted);
+    }
 
-          <img src="assets/hoek-ornament.png" alt="" aria-hidden="true" class="corner tl" />
-          <img src="assets/hoek-ornament.png" alt="" aria-hidden="true" class="corner tr" />
-          <img src="assets/hoek-ornament.png" alt="" aria-hidden="true" class="corner bl" />
-          <img src="assets/hoek-ornament.png" alt="" aria-hidden="true" class="corner br" />
+    .meta-line-2 {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 3px 4px 3.5px;
+    }
 
-          <div class="letter-body">
-            <p class="salutation">Geachte redactie,</p>
-            <p>
-              Zondagochtend 08u50 is voor veel mensen een heilig moment om snel achter pistolets te gaan. Begrijpelijk. Maar wie denkt dat zijn vierpinkers een auto plots onzichtbaar maken — of transformeren in een vouwfiets — wil ik toch even vriendelijk uit die droom helpen. Drie wagens in dubbelrij op een steenweg waar twee fietsers al moeite hebben om elkaar te passeren, is geen tijdelijke stop maar een openluchttentoonstelling. Parkeer twintig meter verder en stap even. Uw brood blijft echt wel warm.
-            </p>
-          </div>
-          <p class="letter-sign">
-            — Een buurtbewoner met geduld tot kerst, maar niet tot nieuwjaar
-          </p>
-        </div>
-      </aside>
-    </section>
+    /* =========================
+       HOOFDGRID (73.6% / 26.4%)
+    ========================= */
+    .upper-grid {
+      display: grid;
+      grid-template-columns: 73.6% 1fr;
+      gap: 10px;
+      align-items: stretch;
+      padding: 9px 0 10px;
+      border-bottom: 2px solid var(--rule);
+      position: relative;
+    }
 
-    <!-- ==================== ONDERBAND: ZOEKERTJES & AGENDA ==================== -->
-    <section class="bottom-grid">
-      <div class="classifieds-col">
-        <h2 class="section-band-title">Kleine Zoekertjes</h2>
-        <div class="classifieds-grid">
-          <div class="classified-item">
-            <strong>TE KOOP:</strong>
-            Benzinegrasmaaier, zo goed als nieuw. Enkel gebruikt op een gazon ter grootte van een droogloopmat. Reden van verkoop: eigenaar verkiest kiezels. Prijs o.t.k.
-          </div>
-          <div class="classified-item">
-            <strong>GEZOCHT:</strong>
-            Handige harry voor klein kluske van 5 minuutjes aan tuinhuisdeur. Realistische tijdsinschatting: 2 zaterdagen, fles WD-40, koffie en taart inbegrepen.
-          </div>
-          <div class="classified-item">
-            <strong>GEVONDEN:</strong>
-            Eén zwarte linkerhandschoen (maat L, doorleefd karakter) naast brievenbus dorpsplein. Hangt op de paal ernaast.
-          </div>
-          <div class="classified-item">
-            <strong>TE GEEF:</strong>
-            Veertien propere lege confituurpotten met schroefdeksel. Eerste die ze haalt krijgt er nog 3 zonder deksel gratis bij.
-          </div>
-        </div>
-      </div>
+    .upper-grid::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3.5px;
+      border-bottom: 0.8px solid var(--rule);
+    }
 
-      <div class="agenda-col">
-        <h2 class="section-band-title">Feestagenda &amp; Dorpsweer</h2>
-        <table class="agenda-table">
-          <thead>
-            <tr>
-              <th>Dag</th>
-              <th>Wat / Weerbeeld</th>
-              <th>Praktische noot</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Zo 20 dec</td>
-              <td>Weer: ~4°C, grijs, motregen</td>
-              <td>Lichtpuntje rond 14u15 onbevestigd</td>
-            </tr>
-            <tr>
-              <td>Do 24 dec</td>
-              <td>Kerstavond</td>
-              <td>Denk aan de vergeten pakjes in koffer</td>
-            </tr>
-            <tr>
-              <td>Vr 25 dec</td>
-              <td>Kerstmis</td>
-              <td>Dorp ruikt tussen 12u en 15u naar kroketten</td>
-            </tr>
-            <tr>
-              <td>Do 31 dec</td>
-              <td>Oudejaar</td>
-              <td>Let op huisdieren, bellen ná middernacht</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    .lead-column {
+      padding-right: 10px;
+      border-right: 0.9px solid var(--rule);
+    }
 
-    <!-- ==================== SLAGZINBALK & COLOFON ==================== -->
-    <footer>
-      <div class="slogan-banner">
-        <img src="assets/banner-hoek.png" alt="" aria-hidden="true" class="banner-ornament left" />
-        <p class="slogan-text">
-          De Gazet van Aspelare &bull; Dorpsonzin, heet van de naald — want hier gebeurt anders toch nooit iets!
-        </p>
-        <img src="assets/banner-hoek.png" alt="" aria-hidden="true" class="banner-ornament right" />
-      </div>
+    .lead-headline {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 0.97;
+      letter-spacing: -0.012em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
 
-      <p class="colofon">
-        <strong>Colofon:</strong> De Gazet van Aspelare is een onafhankelijk, satirisch dorpsblad — alle incidenten berusten op louter Vlaams toeval. &nbsp;|&nbsp; Volgende editie: Zondag 27 december 2026.
-      </p>
-    </footer>
-  </main>
-</body>
-</html>
+    .lead-subheadline {
+      font-family: var(--font-baskerville);
+      font-size: 12.6px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.24;
+      margin-bottom: 5px;
+    }
+
+    .lead-deck {
+      font-family: var(--font-serif);
+      font-size: 9.2px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 7px;
+      padding-bottom: 3.5px;
+      border-bottom: 0.6px solid rgba(35, 33, 29, 0.35);
+    }
+
+    /* Tekstkolom + kerkfoto */
+    .lead-body-grid {
+      display: grid;
+      grid-template-columns: 31% 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .article-text {
+      font-family: var(--font-serif);
+      font-size: 8.85px;
+      line-height: 1.24;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    .article-text p + p {
+      margin-top: 5px;
+      text-indent: 9px;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-family: var(--font-baskerville);
+      font-size: 32px;
+      line-height: 0.8;
+      font-weight: 700;
+      padding-right: 4px;
+      padding-top: 2px;
+    }
+
+    .dateline {
+      font-variant: small-caps;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    /* Prominente Sint-Amanduskerk */
+    .lead-figure {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .church-img {
+      width: 100%;
+      aspect-ratio: 773 / 590;
+      object-fit: cover;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    .figure-caption {
+      font-family: var(--font-serif);
+      font-size: 8.55px;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.22;
+      color: var(--ink-soft);
+      text-align: center;
+      margin-top: 4px;
+      padding: 0 3px;
+    }
+
+    /* Rechterzijbalk */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.02;
+      text-align: center;
+      text-transform: uppercase;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      border-bottom: 0.9px solid var(--rule);
+    }
+
+    .brief-item {
+      font-family: var(--font-serif);
+      font-size: 8.85px;
+      line-height: 1.22;
+      text-align: left;
+      hyphens: auto;
+    }
+
+    .brief-item h3 {
+      font-family: var(--font-baskerville);
+      font-size: 8.9px;
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 2.5px;
+    }
+
+    .brief-star {
+      display: flex;
+      justify-content: center;
+      margin: 7px 0 6px;
+    }
+
+    .brief-star img {
+      width: 11px;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    /* =========================
+       MIDDENBAND (VOETBAL & BRIEF)
+    ========================= */
+    .middle-grid {
+      display: grid;
+      grid-template-columns: 49.5% 1fr;
+      gap: 12px;
+      padding: 11px 0 10px;
+      border-bottom: 2px solid var(--rule);
+      position: relative;
+      align-items: stretch;
+    }
+
+    .middle-grid::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3.5px;
+      border-bottom: 0.8px solid var(--rule);
+    }
+
+    .sports-col {
+      padding-right: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sports-headline {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.02;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .sports-subhead {
+      font-family: var(--font-baskerville);
+      font-size: 10.1px;
+      font-style: italic;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--ink-soft);
+    }
+
+    .sports-text {
+      column-count: 2;
+      column-gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 8.85px;
+      line-height: 1.24;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .sports-text p + p {
+      margin-top: 5px;
+      text-indent: 8px;
+    }
+
+    /* Sierkader met Victoriaanse hoekkrullen */
+    .letter-col {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .ornate-box {
+      position: relative;
+      width: 100%;
+      border: 1.4px solid var(--rule);
+      padding: 15px 17px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ornate-box::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 0.75px solid var(--rule);
+      pointer-events: none;
+    }
+
+    .ornate-heading-wrap {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--paper-margin);
+      background-image: url("assets/papier-textuur.jpg");
+      background-size: 256px 256px;
+      padding: 0 9px;
+      white-space: nowrap;
+      z-index: 3;
+    }
+
+    .ornate-heading {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .ornate-heading em {
+      font-family: var(--font-baskerville);
+      font-size: 11.8px;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      background-color: var(--paper-margin);
+      background-image: url("assets/papier-textuur.jpg");
+      background-size: 256px 256px;
+      z-index: 2;
+    }
+
+    .corner.tl { top: -1px; left: -1px; }
+    .corner.tr { top: -1px; right: -1px; transform: scaleX(-1); }
+    .corner.bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+    .corner.br { bottom: -1px; right: -1px; transform: scale(-1, -1); }
+
+    .letter-body {
+      font-family: var(--font-serif);
+      font-size: 8.85px;
+      line-height: 1.24;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-body p {
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .letter-body p.salutation {
+      text-align: left;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .letter-sign {
+      text-align: right;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 8.75px;
+      margin-top: 4px;
+      color: var(--ink-soft);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================
+       ONDERBAND (65.5% / 34.5%)
+    ========================= */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 65.5% 1fr;
+      gap: 10px;
+      padding: 10px 0 9px;
+      align-items: start;
+    }
+
+    .classifieds-col {
+      padding-right: 10px;
+      border-right: 0.9px solid var(--rule);
+    }
+
+    .section-band-title {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .classifieds-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .classified-item {
+      font-family: var(--font-serif);
+      font-size: 8.4px;
+      line-height: 1.22;
+      text-align: left;
+      hyphens: auto;
+    }
+
+    .classified-item strong {
+      display: block;
+      font-family: var(--font-baskerville);
+      font-size: 7.9px;
+      font-weight: 700;
+      margin-bottom: 1.5px;
+    }
+
+    .agenda-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-serif);
+      font-size: 8px;
+      line-height: 1.18;
+      border: 0.9px solid var(--rule);
+    }
+
+    .agenda-table th {
+      font-family: var(--font-baskerville);
+      font-size: 7.75px;
+      font-weight: 700;
+      text-align: left;
+      background: rgba(30, 28, 24, 0.06);
+      border-bottom: 1px solid var(--rule);
+      padding: 3px 4px;
+      white-space: nowrap;
+    }
+
+    .agenda-table td {
+      padding: 2.8px 4px;
+      border-bottom: 0.6px solid rgba(35, 33, 29, 0.35);
+      vertical-align: top;
+    }
+
+    .agenda-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .agenda-table td:first-child {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* =========================
+       SLAGZINBALK & COLOFON
+    ========================= */
+    .slogan-banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 2px solid var(--rule);
+      border-bottom: 2px solid var(--rule);
+      height: 32px;
+      margin-top: 2px;
+      background: rgba(30, 28, 24, 0.025);
+    }
+
+    .slogan-banner::before,
+    .slogan-banner::after {
+      content: "";
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      height: 0.75px;
+      background: var(--rule);
+    }
+
+    .slogan-banner::before { top: 2.5px; }
+    .slogan-banner::after { bottom: 2.5px; }
+
+    .banner-ornament {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      mix-blend-mode:
