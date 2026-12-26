@@ -34,20 +34,6 @@
       font-family: var(--font-serif);
     }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
-    .screen-toolbar { width: 210mm; max-width: 100%; display: flex; justify-content: flex-end; margin-bottom: 12px; }
-    .toolbar-btn {
-      font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border: 1px solid #d5ccba;
-      background: #1f1d1a;
-      color: var(--paper-margin);
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .toolbar-btn:hover { background: var(--paper-margin); color: #1f1d1a; }
     .newspaper-page {
       position: relative;
       width: 210mm;
@@ -297,16 +283,11 @@
     @page { size: A4 portrait; margin: 0; }
     @media print {
       html, body { background: var(--paper-margin) !important; padding: 0 !important; margin: 0 !important; width: 210mm; height: 297mm; display: flex; align-items: center; justify-content: center; }
-      .screen-toolbar { display: none !important; }
       .newspaper-page { width: 210mm; height: 280mm; box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-  <div class="screen-toolbar">
-    <button class="toolbar-btn" type="button" onclick="window.print()">Afdrukken / Opslaan als PDF</button>
-  </div>
-
   <main class="newspaper-page">
     <header class="masthead">
       <h1 class="sr-only">De Gazet Aspelare</h1>
