@@ -4,800 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>De Gazet Aspelare — Onafhankelijk dorpsblad voor 9404 en omstreken</title>
+  <link rel="icon" type="image/png" href="assets/wapenschild.png" />
 
-  <!-- Google Fonts: exacte match met klassieke Vlaamse krantentypografie -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600;700&family=UnifrakturMaguntia&display=swap"
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <style>
-    :root {
-      --paper: #f3eee1;
-      --paper-dark: #e6dfd0;
-      --ink: #171614;
-      --ink-soft: #2e2c28;
-      --rule: #23211e;
-      --muted: #5a554c;
-      --desk: #2c2925;
-      --font-blackletter: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
-      --font-display: "Oswald", "Impact", "Arial Narrow", sans-serif;
-      --font-serif: "EB Garamond", "Libre Baskerville", Georgia, serif;
-      --font-baskerville: "Libre Baskerville", Georgia, serif;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-size: 16px;
-      background: var(--desk);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 12px 40px;
-      background: radial-gradient(circle at top center, #3b3731 0%, #24211e 100%);
-      color: var(--ink);
-      font-family: var(--font-serif);
-    }
-
-    /* Subtiele actiebalk enkel op scherm (verdwijnt bij printen) */
-    .screen-toolbar {
-      width: 210mm;
-      max-width: 100%;
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .toolbar-btn {
-      font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border: 1px solid #d5ccba;
-      background: #1f1d1a;
-      color: #f3eee1;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .toolbar-btn:hover {
-      background: #f3eee1;
-      color: #1f1d1a;
-    }
-
-    /* A4 Krantenvel */
-    .newspaper-page {
-      position: relative;
-      width: 210mm;
-      min-height: 297mm;
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(rgba(30, 25, 18, 0.04) 1px, transparent 0),
-        linear-gradient(180deg, rgba(255, 252, 244, 0.5) 0%, rgba(226, 217, 198, 0.25) 100%);
-      background-size: 3px 3px, 100% 100%;
-      padding: 8.5mm 10.5mm 7mm;
-      box-shadow:
-        0 18px 50px rgba(0, 0, 0, 0.55),
-        inset 0 0 60px rgba(120, 102, 72, 0.09);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    /* Tactiele papierkorrel via SVG noise filter */
-    .newspaper-page::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.055;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      z-index: 0;
-    }
-
-    .newspaper-page > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* =========================
-       HEADER / MASTHEAD
-    ========================= */
-    .masthead {
-      text-align: center;
-      margin-bottom: 4px;
-    }
-
-    .masthead-top {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      line-height: 0.9;
-      margin-bottom: 3px;
-    }
-
-    .masthead-title {
-      font-family: var(--font-blackletter);
-      font-size: 61px;
-      font-weight: 400;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-      white-space: nowrap;
-      user-select: text;
-    }
-
-    .masthead-crest {
-      width: 112px;
-      height: 98px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .masthead-crest svg,
-    .masthead-crest img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: grayscale(100%) contrast(1.1);
-    }
-
-    .masthead-subtitle {
-      font-family: var(--font-baskerville);
-      font-size: 11.8px;
-      font-weight: 400;
-      letter-spacing: 0.145em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-top: 2px;
-      margin-bottom: 7px;
-    }
-
-    .meta-bar {
-      border-top: 2.2px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      position: relative;
-    }
-
-    .meta-bar::before {
-      content: "";
-      display: block;
-      border-top: 0.75px solid var(--rule);
-      margin-top: 1.5px;
-    }
-
-    .meta-line-1 {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-family: var(--font-serif);
-      font-size: 9.2px;
-      letter-spacing: 0.01em;
-      padding: 3.5px 4px 3px;
-      color: var(--ink);
-    }
-
-    .meta-sep {
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .meta-line-2 {
-      text-align: center;
-      font-family: var(--font-serif);
-      font-size: 9.6px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      padding: 3px 4px 3.5px;
-      border-bottom: 2.2px solid var(--rule);
-      margin-bottom: 1.5px;
-    }
-
-    .meta-bottom-thin {
-      border-bottom: 0.85px solid var(--rule);
-      margin-bottom: 9px;
-    }
-
-    /* =========================
-       BOVENSTE HOOFDGRID
-    ========================= */
-    .upper-grid {
-      display: grid;
-      grid-template-columns: 3.08fr 1fr;
-      gap: 12px;
-      align-items: stretch;
-      padding-bottom: 10px;
-      border-bottom: 2.2px solid var(--rule);
-      position: relative;
-    }
-
-    .upper-grid::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -3.5px;
-      border-bottom: 0.8px solid var(--rule);
-    }
-
-    .lead-column {
-      padding-right: 11px;
-      border-right: 0.9px solid var(--rule);
-    }
-
-    .lead-headline {
-      font-family: var(--font-display);
-      font-size: 38.5px;
-      font-weight: 700;
-      line-height: 0.98;
-      letter-spacing: -0.01em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .lead-subheadline {
-      font-family: var(--font-baskerville);
-      font-size: 13.5px;
-      font-style: italic;
-      font-weight: 700;
-      line-height: 1.24;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-
-    .lead-deck {
-      font-family: var(--font-serif);
-      font-size: 9.2px;
-      font-style: italic;
-      font-weight: 600;
-      color: var(--ink-soft);
-      margin-bottom: 9px;
-      padding-bottom: 4px;
-      border-bottom: 0.6px solid rgba(35, 33, 30, 0.35);
-    }
-
-    .lead-body-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.85fr;
-      gap: 12px;
-      align-items: start;
-    }
-
-    .article-text {
-      font-family: var(--font-serif);
-      font-size: 9.15px;
-      line-height: 1.26;
-      text-align: justify;
-      hyphens: auto;
-      -webkit-hyphens: auto;
-      color: var(--ink);
-    }
-
-    .article-text p + p {
-      margin-top: 5px;
-      text-indent: 9px;
-    }
-
-    .dropcap::first-letter {
-      float: left;
-      font-family: var(--font-baskerville);
-      font-size: 34px;
-      line-height: 0.8;
-      font-weight: 700;
-      padding-right: 4px;
-      padding-top: 2px;
-      color: var(--ink);
-    }
-
-    .dateline {
-      font-variant: small-caps;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-
-    /* Prominent kerkfoto / gravure */
-    .lead-figure {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .church-frame {
-      width: 100%;
-      aspect-ratio: 4 / 3.12;
-      border: 0.9px solid var(--rule);
-      background: #d8d4c9;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .church-frame svg,
-    .church-frame img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.08) sepia(0.06);
-    }
-
-    /* Fijn drukwerk-raster over de foto */
-    .church-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(0, 0, 0, 0.14) 0.55px, transparent 0.55px);
-      background-size: 2.2px 2.2px;
-      pointer-events: none;
-      mix-blend-mode: multiply;
-    }
-
-    .figure-caption {
-      font-family: var(--font-serif);
-      font-size: 8.6px;
-      font-style: italic;
-      font-weight: 600;
-      line-height: 1.24;
-      color: var(--ink-soft);
-      text-align: center;
-      margin-top: 4px;
-      padding: 0 4px;
-    }
-
-    /* Rechterzijbalk: Kort uit de deelgemeente */
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .sidebar-title {
-      font-family: var(--font-display);
-      font-size: 17.5px;
-      font-weight: 700;
-      line-height: 1.02;
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 0.015em;
-      padding-bottom: 5px;
-      margin-bottom: 6px;
-      border-bottom: 0.9px solid var(--rule);
-    }
-
-    .brief-item {
-      font-family: var(--font-serif);
-      font-size: 8.85px;
-      line-height: 1.23;
-      text-align: left;
-      hyphens: auto;
-    }
-
-    .brief-item h3 {
-      font-family: var(--font-baskerville);
-      font-size: 8.95px;
-      font-weight: 700;
-      line-height: 1.18;
-      margin-bottom: 2.5px;
-      color: var(--ink);
-    }
-
-    .brief-star {
-      text-align: center;
-      font-size: 9px;
-      color: #6c665b;
-      margin: 5.5px 0 4.5px;
-      line-height: 1;
-    }
-
-    /* =========================
-       MIDDENBAND: VOETBAL & BRIEF
-    ========================= */
-    .middle-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.06fr;
-      gap: 14px;
-      padding: 11px 0 10px;
-      border-bottom: 2.2px solid var(--rule);
-      position: relative;
-      align-items: stretch;
-    }
-
-    .middle-grid::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -3.5px;
-      border-bottom: 0.8px solid var(--rule);
-    }
-
-    .sports-col {
-      padding-right: 13px;
-      border-right: 0.9px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .sports-headline {
-      font-family: var(--font-display);
-      font-size: 20.5px;
-      font-weight: 700;
-      line-height: 1.04;
-      text-transform: uppercase;
-      letter-spacing: -0.005em;
-      margin-bottom: 3px;
-    }
-
-    .sports-subhead {
-      font-family: var(--font-baskerville);
-      font-size: 10.2px;
-      font-style: italic;
-      font-weight: 700;
-      margin-bottom: 7px;
-      color: var(--ink-soft);
-    }
-
-    .sports-text {
-      column-count: 2;
-      column-gap: 12px;
-      font-family: var(--font-serif);
-      font-size: 8.95px;
-      line-height: 1.25;
-      text-align: justify;
-      hyphens: auto;
-    }
-
-    .sports-text p + p {
-      margin-top: 5px;
-      text-indent: 8px;
-    }
-
-    /* Sierkader: Gezegd & Gezwegen */
-    .letter-col {
-      display: flex;
-      align-items: stretch;
-    }
-
-    .ornate-box {
-      position: relative;
-      width: 100%;
-      border: 1.4px solid var(--rule);
-      padding: 13px 16px 10px;
-      background: rgba(250, 246, 236, 0.45);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .ornate-box::before {
-      content: "";
-      position: absolute;
-      inset: 3px;
-      border: 0.75px solid var(--rule);
-      pointer-events: none;
-    }
-
-    .ornate-heading-wrap {
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--paper);
-      padding: 0 9px;
-      white-space: nowrap;
-      z-index: 2;
-    }
-
-    .ornate-heading {
-      font-family: var(--font-display);
-      font-size: 14.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
-    .ornate-heading em {
-      font-family: var(--font-baskerville);
-      font-size: 12px;
-      font-weight: 700;
-      font-style: italic;
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
-    /* Victoriaanse krulhoekjes */
-    .corner {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      color: var(--ink-soft);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .corner.tl { top: -1px; left: -1px; }
-    .corner.tr { top: -1px; right: -1px; transform: scaleX(-1); }
-    .corner.bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
-    .corner.br { bottom: -1px; right: -1px; transform: scale(-1, -1); }
-
-    .letter-body {
-      font-family: var(--font-serif);
-      font-size: 8.95px;
-      line-height: 1.24;
-      color: var(--ink);
-      position: relative;
-      z-index: 1;
-    }
-
-    .letter-body p {
-      margin-bottom: 4px;
-      text-align: justify;
-      hyphens: auto;
-    }
-
-    .letter-body p.salutation {
-      text-align: left;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .letter-sign {
-      text-align: right;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 8.85px;
-      margin-top: 3px;
-      color: var(--ink-soft);
-      position: relative;
-      z-index: 1;
-    }
-
-    /* =========================
-       ONDERBAND: ZOEKERTJES & AGENDA
-    ========================= */
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1.88fr 1.12fr;
-      gap: 12px;
-      padding: 10px 0 9px;
-      align-items: start;
-    }
-
-    .classifieds-col {
-      padding-right: 11px;
-      border-right: 0.9px solid var(--rule);
-    }
-
-    .section-band-title {
-      font-family: var(--font-display);
-      font-size: 16.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .classifieds-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
-    }
-
-    .classified-item {
-      font-family: var(--font-serif);
-      font-size: 8.45px;
-      line-height: 1.22;
-      text-align: left;
-      hyphens: auto;
-    }
-
-    .classified-item strong {
-      display: block;
-      font-family: var(--font-baskerville);
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-bottom: 1.5px;
-    }
-
-    /* Feestagenda tabel */
-    .agenda-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-serif);
-      font-size: 8.2px;
-      line-height: 1.18;
-      border: 0.9px solid var(--rule);
-    }
-
-    .agenda-table th {
-      font-family: var(--font-baskerville);
-      font-size: 7.9px;
-      font-weight: 700;
-      text-align: left;
-      background: rgba(30, 28, 24, 0.06);
-      border-bottom: 1px solid var(--rule);
-      padding: 3.5px 4.5px;
-      white-space: nowrap;
-    }
-
-    .agenda-table td {
-      padding: 3px 4.5px;
-      border-bottom: 0.6px solid rgba(35, 33, 30, 0.4);
-      vertical-align: top;
-    }
-
-    .agenda-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .agenda-table td:first-child {
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* =========================
-       SLAGZINBALK & COLOFON
-    ========================= */
-    .slogan-banner {
-      border-top: 2px solid var(--rule);
-      border-bottom: 2px solid var(--rule);
-      padding: 2px 0;
-      margin-top: 2px;
-    }
-
-    .slogan-inner {
-      border-top: 0.75px solid var(--rule);
-      border-bottom: 0.75px solid var(--rule);
-      padding: 4.5px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(30, 28, 24, 0.035);
-    }
-
-    .slogan-ornament {
-      width: 30px;
-      height: 14px;
-      flex-shrink: 0;
-      color: var(--ink-soft);
-    }
-
-    .slogan-text {
-      font-family: var(--font-display);
-      font-size: 13.8px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.025em;
-      text-align: center;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-
-    .colofon {
-      font-family: var(--font-serif);
-      font-size: 7.9px;
-      text-align: center;
-      color: var(--ink-soft);
-      padding-top: 5px;
-      line-height: 1.25;
-    }
-
-    .colofon strong {
-      font-style: italic;
-    }
-
-    /* =========================
-       RESPONSIVE MOBIEL
-    ========================= */
-    @media screen and (max-width: 820px) {
-      body {
-        padding: 10px 6px 24px;
-      }
-
-      .newspaper-page {
-        width: 100%;
-        min-height: auto;
-        padding: 16px 14px;
-      }
-
-      .masthead-title {
-        font-size: clamp(32px, 9.5vw, 54px);
-      }
-
-      .masthead-crest {
-        width: clamp(58px, 16vw, 100px);
-        height: auto;
-      }
-
-      .upper-grid,
-      .lead-body-grid,
-      .middle-grid,
-      .bottom-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .lead-column,
-      .sports-col,
-      .classifieds-col {
-        border-right: none;
-        padding-right: 0;
-        border-bottom: 1px solid var(--rule);
-        padding-bottom: 12px;
-      }
-
-      .lead-headline {
-        font-size: clamp(28px, 7vw, 38px);
-      }
-
-      .sports-text {
-        column-count: 1;
-      }
-
-      .classifieds-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .slogan-text {
-        white-space: normal;
-        font-size: 12px;
-      }
-
-      .slogan-ornament {
-        display: none;
-      }
-    }
-
-    /* =========================
-       PRINT / PDF (EXACT A4)
-    ========================= */
-    @page {
-      size: A4 portrait;
-      margin: 0;
-    }
-
-    @media print {
-      html, body {
-        background: var(--paper) !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 210mm;
-        height: 297mm;
-      }
-
-      .screen-toolbar {
-        display: none !important;
-      }
-
-      .newspaper-page {
-        width: 210mm;
-        height: 297mm;
-        box-shadow: none !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        page-break-after: avoid;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Alleen zichtbaar op scherm -->
@@ -810,145 +26,32 @@
   <main class="newspaper-page">
     <!-- ==================== KOP / MASTHEAD ==================== -->
     <header class="masthead">
-      <div class="masthead-top">
-        <div class="masthead-title">De Gazet</div>
+      <h1 class="sr-only">De Gazet Aspelare</h1>
 
-        <div class="masthead-crest" aria-label="Wapenschild Aspelare">
-          <!--
-            TIP: Wil je de exacte pixels van het wapenschild uit het voorbeeld gebruiken?
-            Sla de uitsnede op als "wapenschild.png" naast index.html en vervang onderstaande <svg> door:
-            <img src="wapenschild.png" alt="Wapenschild Aspelare" />
-          -->
-          <svg viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heraldisch wapenschild met twee leeuwen en kroon">
-            <defs>
-              <g id="lion-half">
-                <!-- Achterliggend dekkleed (mantling) -->
-                <path d="M104,48 C82,42 64,45 55,58 C65,55 72,56 76,63 C63,65 56,74 58,83 C66,76 74,74 82,78 C77,67 86,58 102,57 Z"
-                      fill="#7d786e" stroke="#1b1a18" stroke-width="1.35" stroke-linejoin="round"/>
-                <path d="M88,48 C74,47 64,51 60,55" fill="none" stroke="#f3eee1" stroke-width="0.9"/>
-                <path d="M77,66 C69,68 63,72 62,77" fill="none" stroke="#f3eee1" stroke-width="0.9"/>
-                <!-- Krullende staart -->
-                <path d="M51,142 C38,140 31,126 35,112 C38,101 31,95 27,99 C24,102 27,108 32,107 C24,107 20,99 24,92 C29,85 40,89 41,101 C42,112 37,120 42,130 C45,135 50,137 55,137 Z"
-                      fill="#c8c2b4" stroke="#1b1a18" stroke-width="1.4" stroke-linejoin="round"/>
-                <!-- Leeuw lichaam (klimmend) -->
-                <path d="M55,155 L50,157 L47,164 L57,164 L60,156
-                         C65,147 68,137 68,128
-                         C72,132 76,136 82,139 L84,142 L80,145 L82,147
-                         C86,144 87,139 84,135
-                         C78,130 74,124 73,115
-                         C76,109 80,104 86,102 L87,96 L80,96
-                         C77,97 73,99 69,102
-                         C71,94 77,89 86,87 L87,82 L80,82
-                         C75,83 71,86 67,90
-                         C68,81 66,72 58,69
-                         C51,67 45,73 45,81
-                         C41,81 38,83 38,87
-                         C38,91 42,93 46,93
-                         C43,96 42,101 44,106
-                         C41,111 40,118 44,124
-                         C46,129 48,133 49,139
-                         C50,145 52,150 55,155 Z"
-                      fill="#d2ccc0" stroke="#1b1a18" stroke-width="1.45" stroke-linejoin="round"/>
-                <!-- Manen & arcering -->
-                <path d="M47,76 C52,72 59,73 62,79 C59,83 62,89 58,95 C54,97 50,95 47,91"
-                      fill="#a7a194" stroke="#1b1a18" stroke-width="1"/>
-                <path d="M51,80 L55,80 M52,85 L57,85 M48,108 L55,107 M50,114 L58,113 M52,120 L59,119 M56,127 L63,125 M58,136 L62,135"
-                      fill="none" stroke="#3b3934" stroke-width="0.8"/>
-                <circle cx="57" cy="79" r="1.2" fill="#1b1a18"/>
-                <!-- Voorkant mond / snuit -->
-                <path d="M62,80 C65,78 66,76 64,74 M60,84 L64,83" fill="none" stroke="#1b1a18" stroke-width="1"/>
-              </g>
-
-              <g id="laurel-half">
-                <path d="M110,174 C93,174 75,169 60,160" fill="none" stroke="#2c2a26" stroke-width="1.5"/>
-                <g fill="#a9a396" stroke="#1b1a18" stroke-width="0.85">
-                  <ellipse cx="97" cy="171" rx="7" ry="2.6" transform="rotate(-14 97 171)"/>
-                  <ellipse cx="87" cy="168" rx="6.8" ry="2.5" transform="rotate(24 87 168)"/>
-                  <ellipse cx="82" cy="173" rx="6.8" ry="2.4" transform="rotate(-24 82 173)"/>
-                  <ellipse cx="73" cy="164" rx="6.2" ry="2.4" transform="rotate(32 73 164)"/>
-                  <ellipse cx="68" cy="168" rx="6.2" ry="2.3" transform="rotate(-26 68 168)"/>
-                  <ellipse cx="60" cy="159" rx="5.5" ry="2.1" transform="rotate(35 60 159)"/>
-                </g>
-              </g>
-            </defs>
-
-            <!-- Twee klimmende leeuwen -->
-            <use href="#lion-half"/>
-            <use href="#lion-half" transform="translate(220,0) scale(-1,1)"/>
-
-            <!-- Gekruiste lauriertakken -->
-            <use href="#laurel-half"/>
-            <use href="#laurel-half" transform="translate(220,0) scale(-1,1)"/>
-            <circle cx="110" cy="174" r="2.6" fill="#2c2a26"/>
-
-            <!-- Schild -->
-            <path d="M84,82 H136 V117 C136,139 124,151 110,158 C96,151 84,139 84,117 Z"
-                  fill="#a6a095" stroke="#1b1a18" stroke-width="2.1" stroke-linejoin="round"/>
-            <path d="M87,85 H133 V116 C133,136 122,147 110,154 C98,147 87,136 87,116 Z"
-                  fill="#918b7e" stroke="#1b1a18" stroke-width="0.9"/>
-            <!-- Omgekeerde Y-verdeling in schild -->
-            <path d="M87,85 H110 V120 L87,133 Z" fill="#b7b1a4" stroke="#1b1a18" stroke-width="0.9"/>
-            <path d="M110,85 H133 V133 L110,120 Z" fill="#cfc9bc" stroke="#1b1a18" stroke-width="0.9"/>
-            <path d="M110,120 L89,134 C94,143 101,149 110,154 C119,149 126,143 131,134 Z" fill="#8b8579" stroke="#1b1a18" stroke-width="0.9"/>
-
-            <!-- Korenschoof links -->
-            <g stroke="#1b1a18" stroke-width="0.85" fill="#dcd6c8">
-              <path d="M98,118 C95,109 94,100 96,91"/>
-              <path d="M99,118 C100,108 101,99 100,89"/>
-              <path d="M100,118 C104,109 106,100 104,92"/>
-              <ellipse cx="95" cy="96" rx="1.6" ry="3.2" transform="rotate(-22 95 96)"/>
-              <ellipse cx="99" cy="93" rx="1.6" ry="3.2" transform="rotate(6 99 93)"/>
-              <ellipse cx="103" cy="97" rx="1.6" ry="3.2" transform="rotate(24 103 97)"/>
-              <ellipse cx="94" cy="103" rx="1.6" ry="3.2" transform="rotate(-28 94 103)"/>
-              <ellipse cx="102" cy="104" rx="1.6" ry="3.2" transform="rotate(26 102 104)"/>
-              <path d="M95,112 H103" stroke-width="1.3"/>
-            </g>
-
-            <!-- Korenschoof rechts -->
-            <g stroke="#1b1a18" stroke-width="0.85" fill="#dcd6c8">
-              <path d="M119,116 C116,107 115,98 117,90"/>
-              <path d="M120,116 C121,106 122,97 121,88"/>
-              <path d="M121,116 C125,107 127,98 125,91"/>
-              <ellipse cx="116" cy="95" rx="1.6" ry="3.2" transform="rotate(-22 116 95)"/>
-              <ellipse cx="120" cy="92" rx="1.6" ry="3.2" transform="rotate(6 120 92)"/>
-              <ellipse cx="124" cy="96" rx="1.6" ry="3.2" transform="rotate(24 124 96)"/>
-              <ellipse cx="115" cy="102" rx="1.6" ry="3.2" transform="rotate(-28 115 102)"/>
-              <ellipse cx="123" cy="103" rx="1.6" ry="3.2" transform="rotate(26 123 103)"/>
-              <path d="M116,110 H124" stroke-width="1.3"/>
-            </g>
-
-            <!-- Klein kroontje onderaan in schild -->
-            <path d="M103,140 L101,132 L106,135 L110,128 L114,135 L119,132 L117,140 Z"
-                  fill="#dfd9cb" stroke="#1b1a18" stroke-width="0.9"/>
-
-            <!-- Ridderhelm boven schild -->
-            <path d="M94,81 C95,70 96,60 110,58 C124,60 125,70 126,81 Z"
-                  fill="#a6a094" stroke="#1b1a18" stroke-width="1.5"/>
-            <path d="M99,70 C99,61 104,54 110,53 C116,54 121,61 121,70 Z"
-                  fill="#cfc9bc" stroke="#1b1a18" stroke-width="1.3"/>
-            <path d="M103,60 V70 M107,58 V71 M113,58 V71 M117,60 V70"
-                  stroke="#1b1a18" stroke-width="1.15"/>
-            <path d="M96,73 Q110,77 124,73" fill="none" stroke="#1b1a18" stroke-width="1.4"/>
-            <circle cx="110" cy="79" r="2.2" fill="#ece7db" stroke="#1b1a18" stroke-width="0.9"/>
-
-            <!-- Kroon op helm -->
-            <path d="M93,47 L88,30 L98,37 L104,26 L110,36 L116,26 L122,37 L132,30 L127,47 Z"
-                  fill="#c2bcb0" stroke="#1b1a18" stroke-width="1.45" stroke-linejoin="round"/>
-            <rect x="93" y="45" width="34" height="5" rx="1" fill="#8f897d" stroke="#1b1a18" stroke-width="1.1"/>
-            <circle cx="88" cy="29" r="2.1" fill="#ece7db" stroke="#1b1a18" stroke-width="1"/>
-            <circle cx="104" cy="25" r="2.1" fill="#ece7db" stroke="#1b1a18" stroke-width="1"/>
-            <circle cx="110" cy="22" r="2.3" fill="#ece7db" stroke="#1b1a18" stroke-width="1"/>
-            <circle cx="116" cy="25" r="2.1" fill="#ece7db" stroke="#1b1a18" stroke-width="1"/>
-            <circle cx="132" cy="29" r="2.1" fill="#ece7db" stroke="#1b1a18" stroke-width="1"/>
-          </svg>
-        </div>
-
-        <div class="masthead-title">Aspelare</div>
+      <!-- Pixel-exacte kop (standaard) -->
+      <div class="masthead-full">
+        <img
+          src="assets/masthead.png"
+          alt="De Gazet Aspelare met heraldisch wapenschild"
+          class="masthead-img"
+          width="1573"
+          height="286"
+        />
       </div>
 
-      <div class="masthead-subtitle">
+      <!--
+        Alternatief (losse bestanden, handig als je het schild apart wilt schalen op mobiel):
+        Verberg .masthead-full en haal onderstaand blok uit commentaar:
+      <div class="masthead-split">
+        <img src="assets/de-gazet.png" alt="De Gazet" class="wordmark-img" />
+        <img src="assets/wapenschild.png" alt="Wapenschild Aspelare" class="crest-img" />
+        <img src="assets/aspelare.png" alt="Aspelare" class="wordmark-img" />
+      </div>
+      -->
+
+      <p class="masthead-subtitle">
         Onafhankelijk dorpsblad voor 9404 Aspelare en omstreken
-      </div>
+      </p>
 
       <div class="meta-bar">
         <div class="meta-line-1">
@@ -960,22 +63,21 @@
           <span class="meta-sep">|</span>
           <span>Redactie &amp; Beheer: Dorpsplein 1, Aspelare</span>
         </div>
+        <div class="meta-line-2">
+          Prijs: een pint na de match of een goeiedag langs de haag.
+        </div>
       </div>
-      <div class="meta-line-2">
-        Prijs: een pint na de match of een goeiedag langs de haag.
-      </div>
-      <div class="meta-bottom-thin"></div>
     </header>
 
-    <!-- ==================== HOOFDARTIKEL + ZIJBAR ==================== -->
+    <!-- ==================== HOOFDARTIKEL + ZIJBALK ==================== -->
     <section class="upper-grid">
       <article class="lead-column">
-        <h1 class="lead-headline">
+        <h2 class="lead-headline">
           Natuurpunt koopt<br />kernwapens voor Aspelare
-        </h1>
-        <h2 class="lead-subheadline">
-          Ter bescherming van het uitzonderlijke natuurschoon (‘Outstanding Natural Beauty’) van de deelgemeente
         </h2>
+        <p class="lead-subheadline">
+          Ter bescherming van het uitzonderlijke natuurschoon (‘Outstanding Natural Beauty’) van de deelgemeente
+        </p>
         <p class="lead-deck">
           Strategisch afschrikkingsarsenaal achter pastorietuin opgesteld &bull; ‘Enkel voor defensief gebruik in de vallei’ &bull; Buurt reageert nuchter
         </p>
@@ -994,178 +96,13 @@
           </div>
 
           <figure class="lead-figure">
-            <div class="church-frame">
-              <!--
-                TIP: Heb je een echte foto van de Sint-Amanduskerk in Aspelare?
-                Upload die als "kerk.jpg" naast index.html en vervang onderstaande <svg> door:
-                <img src="kerk.jpg" alt="Sint-Amanduskerk Aspelare" />
-              -->
-              <svg viewBox="0 0 600 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sint-Amanduskerk te Aspelare">
-                <defs>
-                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#c9c9c9"/>
-                    <stop offset="48%" stop-color="#e2e2e2"/>
-                    <stop offset="100%" stop-color="#b9b9b9"/>
-                  </linearGradient>
-                  <linearGradient id="brickLight" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#7c7c7c"/>
-                    <stop offset="100%" stop-color="#686868"/>
-                  </linearGradient>
-                  <linearGradient id="brickShade" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#535353"/>
-                    <stop offset="100%" stop-color="#454545"/>
-                  </linearGradient>
-                  <linearGradient id="spireGrad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#3c3c3c"/>
-                    <stop offset="55%" stop-color="#2b2b2b"/>
-                    <stop offset="100%" stop-color="#1e1e1e"/>
-                  </linearGradient>
-                  <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#8c8c8c"/>
-                    <stop offset="100%" stop-color="#5b5b5b"/>
-                  </linearGradient>
-                </defs>
-
-                <!-- Bewolkte Vlaamse lucht -->
-                <rect width="600" height="468" fill="url(#skyGrad)"/>
-                <path d="M0,115 Q95,90 190,118 T395,108 T600,126 V260 H0 Z" fill="#d3d3d3" opacity="0.65"/>
-                <path d="M0,175 Q140,145 270,178 T600,165 V300 H0 Z" fill="#c0c0c0" opacity="0.55"/>
-                <path d="M0,225 Q180,205 340,235 T600,220 V340 H0 Z" fill="#aeaeae" opacity="0.45"/>
-
-                <!-- Achterliggende huizen & bomen links -->
-                <rect x="0" y="330" width="128" height="72" fill="#6f6f6f"/>
-                <polygon points="0,330 70,295 140,330" fill="#3b3b3b"/>
-                <rect x="18" y="346" width="14" height="22" fill="#d8d8d8"/>
-                <rect x="48" y="346" width="14" height="22" fill="#d8d8d8"/>
-                <rect x="85" y="342" width="18" height="32" fill="#2e2e2e"/>
-
-                <!-- Bomen achteraan -->
-                <g fill="#424242">
-                  <circle cx="145" cy="316" r="28"/>
-                  <circle cx="172" cy="306" r="34"/>
-                  <circle cx="195" cy="322" r="26"/>
-                  <circle cx="495" cy="296" r="46"/>
-                  <circle cx="535" cy="285" r="52"/>
-                  <circle cx="578" cy="302" r="44"/>
-                  <circle cx="470" cy="318" r="36"/>
-                </g>
-
-                <!-- Rechterzijde dorpshuizen -->
-                <rect x="498" y="328" width="102" height="72" fill="#777"/>
-                <polygon points="494,328 548,292 600,312 600,328" fill="#393939"/>
-                <rect x="520" y="346" width="15" height="21" fill="#e0e0e0"/>
-                <rect x="556" y="346" width="15" height="21" fill="#e0e0e0"/>
-
-                <!-- Kerkschip & daken (Sint-Amanduskerk) -->
-                <!-- Hoofddak schip -->
-                <polygon points="274,230 434,264 468,312 276,304" fill="#363636" stroke="#222" stroke-width="0.9"/>
-                <!-- Zijgevel & dwarsbeuk -->
-                <polygon points="276,298 468,306 468,388 276,388" fill="url(#brickShade)" stroke="#232323" stroke-width="0.9"/>
-                <!-- Dakkapellen / leien -->
-                <line x1="292" y1="242" x2="442" y2="274" stroke="#4d4d4d" stroke-width="0.8"/>
-                <line x1="286" y1="258" x2="450" y2="288" stroke="#4d4d4d" stroke-width="0.8"/>
-                <line x1="280" y1="274" x2="458" y2="300" stroke="#4d4d4d" stroke-width="0.8"/>
-
-                <!-- Dwarsbeuk gevel -->
-                <polygon points="348,266 392,294 392,388 348,388" fill="#6d6d6d" stroke="#252525" stroke-width="0.9"/>
-                <polygon points="346,266 370,248 394,266" fill="#464646"/>
-                <!-- Spitboogramen in zijbeuk -->
-                <g fill="#2b2b2b" stroke="#c8c8c8" stroke-width="1">
-                  <path d="M294,352 V328 Q301,316 308,328 V352 Z"/>
-                  <path d="M322,352 V328 Q329,316 336,328 V352 Z"/>
-                  <path d="M362,354 V320 Q370,305 378,320 V354 Z"/>
-                  <path d="M405,352 V330 Q412,318 419,330 V352 Z"/>
-                  <path d="M432,352 V330 Q439,318 446,330 V352 Z"/>
-                </g>
-                <!-- Steunberen -->
-                <g fill="#5b5b5b" stroke="#2a2a2a" stroke-width="0.7">
-                  <rect x="281" y="308" width="6" height="80"/>
-                  <rect x="313" y="308" width="6" height="80"/>
-                  <rect x="342" y="294" width="7" height="94"/>
-                  <rect x="390" y="294" width="7" height="94"/>
-                  <rect x="422" y="310" width="6" height="78"/>
-                  <rect x="454" y="310" width="6" height="78"/>
-                </g>
-
-                <!-- Hoge kerktoren vooraan -->
-                <!-- Hoofdspits -->
-                <polygon points="244,24 214,162 244,168" fill="#3a3a3a"/>
-                <polygon points="244,24 244,168 278,162" fill="url(#spireGrad)"/>
-                <!-- Kruis en haan op top -->
-                <line x1="244" y1="7" x2="244" y2="27" stroke="#181818" stroke-width="1.6"/>
-                <line x1="238" y1="13" x2="250" y2="13" stroke="#181818" stroke-width="1.4"/>
-                <!-- Hoektorentjes / pinakels -->
-                <polygon points="210,162 214,142 218,162" fill="#2c2c2c"/>
-                <polygon points="274,162 278,142 282,162" fill="#222"/>
-
-                <!-- Torenlichaam -->
-                <!-- Voorzijde -->
-                <rect x="214" y="162" width="46" height="232" fill="url(#brickLight)" stroke="#262626" stroke-width="0.9"/>
-                <!-- Schaduwzijde rechts -->
-                <rect x="260" y="162" width="22" height="232" fill="url(#brickShade)" stroke="#262626" stroke-width="0.9"/>
-                <!-- Horizontale waterlijsten / speklagen -->
-                <g stroke="#b8b8b8" stroke-width="2">
-                  <line x1="210" y1="165" x2="284" y2="165"/>
-                  <line x1="211" y1="212" x2="284" y2="212"/>
-                  <line x1="211" y1="264" x2="284" y2="264"/>
-                  <line x1="211" y1="316" x2="284" y2="316"/>
-                </g>
-                <!-- Galmgaten -->
-                <g fill="#1c1c1c" stroke="#c8c8c8" stroke-width="0.9">
-                  <path d="M223,207 V180 Q229,170 235,180 V207 Z"/>
-                  <path d="M241,207 V180 Q247,170 253,180 V207 Z"/>
-                  <path d="M266,207 V182 Q271,173 276,182 V207 Z"/>
-                </g>
-                <!-- Uurwerk -->
-                <circle cx="237" cy="233" r="10.5" fill="#d8d8d8" stroke="#1f1f1f" stroke-width="1.6"/>
-                <line x1="237" y1="233" x2="237" y2="225" stroke="#111" stroke-width="1.3"/>
-                <line x1="237" y1="233" x2="243" y2="235" stroke="#111" stroke-width="1.3"/>
-                <!-- Groot voorgevelraam -->
-                <path d="M228,310 V281 Q237,267 246,281 V310 Z" fill="#2b2b2b" stroke="#c8c8c8" stroke-width="1.1"/>
-                <line x1="237" y1="274" x2="237" y2="310" stroke="#c8c8c8" stroke-width="0.7"/>
-                <!-- Ingangsportaal -->
-                <polygon points="218,394 218,354 237,334 256,354 256,394" fill="#5e5e5e" stroke="#222" stroke-width="0.9"/>
-                <path d="M228,394 V366 Q237,352 246,366 V394 Z" fill="#1d1d1d" stroke="#bdbdbd" stroke-width="1"/>
-                <!-- Hoeksteunberen toren -->
-                <rect x="208" y="162" width="7" height="232" fill="#636363" stroke="#2a2a2a" stroke-width="0.6"/>
-                <rect x="257" y="162" width="6" height="232" fill="#595959" stroke="#2a2a2a" stroke-width="0.6"/>
-
-                <!-- Lage kerkhofmuur & haag -->
-                <rect x="130" y="378" width="370" height="22" fill="#575757"/>
-                <rect x="130" y="375" width="370" height="4" fill="#9c9c9c"/>
-                <path d="M126,375 Q142,360 165,372 T212,374 T275,372 T360,368 T450,372 T506,366 V378 H126 Z" fill="#303030"/>
-
-                <!-- Dorpsweg & voorplein -->
-                <rect x="0" y="394" width="600" height="74" fill="url(#roadGrad)"/>
-                <path d="M0,418 Q240,402 600,410 V468 H0 Z" fill="#6f6f6f"/>
-                <path d="M0,444 Q320,425 600,434 V468 H0 Z" fill="#4f4f4f"/>
-                <!-- Voetpad / kasseien suggestie -->
-                <line x1="0" y1="398" x2="600" y2="398" stroke="#bababa" stroke-width="1.3"/>
-                <line x1="0" y1="406" x2="600" y2="404" stroke="#8f8f8f" stroke-width="0.8"/>
-
-                <!-- Geparkeerde wagens langs straat (sfeerdetail) -->
-                <g fill="#2b2b2b">
-                  <path d="M36,412 L42,400 H68 L76,412 Z"/>
-                  <rect x="30" y="411" width="54" height="10" rx="2"/>
-                  <circle cx="42" cy="422" r="4.8" fill="#181818" stroke="#8f8f8f" stroke-width="1"/>
-                  <circle cx="71" cy="422" r="4.8" fill="#181818" stroke="#8f8f8f" stroke-width="1"/>
-                </g>
-                <g fill="#bdbdbd" stroke="#222" stroke-width="0.8">
-                  <path d="M418,408 L425,395 H456 L464,408 Z"/>
-                  <rect x="412" y="407" width="60" height="11" rx="2"/>
-                  <circle cx="425" cy="418" r="5" fill="#1c1c1c"/>
-                  <circle cx="458" cy="418" r="5" fill="#1c1c1c"/>
-                </g>
-
-                <!-- Straatlantaarn & silhouet -->
-                <line x1="158" y1="322" x2="158" y2="412" stroke="#1f1f1f" stroke-width="2.1"/>
-                <line x1="158" y1="324" x2="174" y2="320" stroke="#1f1f1f" stroke-width="1.8"/>
-                <rect x="172" y="317" width="8" height="4" rx="1" fill="#2e2e2e"/>
-
-                <!-- Lichte vignette voor authentieke krantenfoto -->
-                <rect width="600" height="468" fill="none" stroke="rgba(0,0,0,0.32)" stroke-width="18"/>
-              </svg>
-            </div>
+            <img
+              src="assets/kerk-aspelare.jpg"
+              alt="De Sint-Amanduskerk te Aspelare in zwart-wit archiefstijl"
+              class="church-img"
+              width="773"
+              height="590"
+            />
             <figcaption class="figure-caption">
               De Sint-Amanduskerk te Aspelare, middelpunt van de deelgemeente waarachter de defensieve stellingen discreet werden opgesteld.
             </figcaption>
@@ -1173,7 +110,7 @@
         </div>
       </article>
 
-      <!-- Rechterkolom: Kort uit de deelgemeente -->
+      <!-- Rechterkolom -->
       <aside class="sidebar">
         <h2 class="sidebar-title">Kort uit de<br />deelgemeente</h2>
 
@@ -1184,7 +121,9 @@
           </p>
         </div>
 
-        <div class="brief-star">&#9733;</div>
+        <div class="brief-star">
+          <img src="assets/ster.png" alt="" aria-hidden="true" width="12" height="13" />
+        </div>
 
         <div class="brief-item">
           <h3>De put aan de oprit viert zijn vierde verjaardag-in-maanden.</h3>
@@ -1193,7 +132,9 @@
           </p>
         </div>
 
-        <div class="brief-star">&#9733;</div>
+        <div class="brief-star">
+          <img src="assets/ster.png" alt="" aria-hidden="true" width="12" height="13" />
+        </div>
 
         <div class="brief-item">
           <h3>De Lijn en de tijdgeest.</h3>
@@ -1202,7 +143,9 @@
           </p>
         </div>
 
-        <div class="brief-star">&#9733;</div>
+        <div class="brief-star">
+          <img src="assets/ster.png" alt="" aria-hidden="true" width="12" height="13" />
+        </div>
 
         <div class="brief-item">
           <h3>Kerststal compleet, op één os na.</h3>
@@ -1223,7 +166,7 @@
             De laatste speeldag voor de winterstop leverde gisteren een klassieke derby op: veel inzet, vier doelpunten, zeven schuivers zonder duidelijke aanleiding en een scheidsrechter die zijn fluit vanaf de 60ste minuut vooral gebruikte om warm te blijven.
           </p>
           <p>
-            Beide ploegen schreeuwden om een strafschop in de blessuretijd, maar kozen uiteindelijk verstandig voor de derde helft. Tegen 19u00 was de analyse unaniem: “Op een droog veld had het 5–0 geweest, en die grensrechter had zijn lens thuis gelaten.” De trainingen hervatten half januari.
+            Beide ploegen schreeuwden om een strafschop in de blessuretijd, maar kozen uiteindelijk verstandig voor de derde helft. Tegen 19u00 was de analyse unaniem: ‘Op een droog veld had het 5–0 geweest, en die grensrechter had zijn lens thuis gelaten.’ De trainingen hervatten half januari.
           </p>
         </div>
       </article>
@@ -1234,19 +177,10 @@
             <h2 class="ornate-heading">Gezegd &amp; Gezwegen — <em>Ingezonden brief</em></h2>
           </div>
 
-          <!-- Vier decoratieve hoekkrullen -->
-          <svg class="corner tl" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2,22 C2,10 10,2 22,2 M2,13 C7,13 13,7 13,2 M7,7 C11,11 9,16 5,15" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          </svg>
-          <svg class="corner tr" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2,22 C2,10 10,2 22,2 M2,13 C7,13 13,7 13,2 M7,7 C11,11 9,16 5,15" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          </svg>
-          <svg class="corner bl" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2,22 C2,10 10,2 22,2 M2,13 C7,13 13,7 13,2 M7,7 C11,11 9,16 5,15" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          </svg>
-          <svg class="corner br" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2,22 C2,10 10,2 22,2 M2,13 C7,13 13,7 13,2 M7,7 C11,11 9,16 5,15" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          </svg>
+          <img src="assets/hoek-ornament.png" alt="" aria-hidden="true" class="corner tl" />
+          <img src="assets/hoek-ornament.png" alt="" aria-hidden="true" class="corner tr" />
+          <img src="assets/hoek-ornament.png" alt="" aria-hidden="true" class="corner bl" />
+          <img src="assets/hoek-ornament.png" alt="" aria-hidden="true" class="corner br" />
 
           <div class="letter-body">
             <p class="salutation">Geachte redactie,</p>
@@ -1254,9 +188,9 @@
               Zondagochtend 08u50 is voor veel mensen een heilig moment om snel achter pistolets te gaan. Begrijpelijk. Maar wie denkt dat zijn vierpinkers een auto plots onzichtbaar maken — of transformeren in een vouwfiets — wil ik toch even vriendelijk uit die droom helpen. Drie wagens in dubbelrij op een steenweg waar twee fietsers al moeite hebben om elkaar te passeren, is geen tijdelijke stop maar een openluchttentoonstelling. Parkeer twintig meter verder en stap even. Uw brood blijft echt wel warm.
             </p>
           </div>
-          <div class="letter-sign">
+          <p class="letter-sign">
             — Een buurtbewoner met geduld tot kerst, maar niet tot nieuwjaar
-          </div>
+          </p>
         </div>
       </aside>
     </section>
@@ -1324,21 +258,15 @@
     <!-- ==================== SLAGZINBALK & COLOFON ==================== -->
     <footer>
       <div class="slogan-banner">
-        <div class="slogan-inner">
-          <svg class="slogan-ornament" viewBox="0 0 36 16" xmlns="http://www.w3.org/2000/svg">
-            <path d="M1,8 H28 M20,2 L28,8 L20,14 M13,3 L21,8 L13,13 M6,4 L12,8 L6,12" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          </svg>
-          <p class="slogan-text">
-            De Gazet van Aspelare &bull; Dorpsonzin, heet van de naald — want hier gebeurt anders toch nooit iets!
-          </p>
-          <svg class="slogan-ornament" viewBox="0 0 36 16" xmlns="http://www.w3.org/2000/svg" style="transform: scaleX(-1);">
-            <path d="M1,8 H28 M20,2 L28,8 L20,14 M13,3 L21,8 L13,13 M6,4 L12,8 L6,12" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          </svg>
-        </div>
+        <img src="assets/banner-hoek.png" alt="" aria-hidden="true" class="banner-ornament left" />
+        <p class="slogan-text">
+          De Gazet van Aspelare &bull; Dorpsonzin, heet van de naald — want hier gebeurt anders toch nooit iets!
+        </p>
+        <img src="assets/banner-hoek.png" alt="" aria-hidden="true" class="banner-ornament right" />
       </div>
 
       <p class="colofon">
-        <strong>Colofon:</strong> De Gazet van Aspelare is een onafhankelijk, satirisch dorpsblad — alle incidenten berusten op louter Vlaams toeval. &nbsp;|&nbsp; Volgende editie: zondag 27 december 2026.
+        <strong>Colofon:</strong> De Gazet van Aspelare is een onafhankelijk, satirisch dorpsblad — alle incidenten berusten op louter Vlaams toeval. &nbsp;|&nbsp; Volgende editie: Zondag 27 december 2026.
       </p>
     </footer>
   </main>
